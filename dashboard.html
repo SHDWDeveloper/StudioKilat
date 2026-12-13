@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dashboard — Studio Kilat</title>
+<meta name="theme-color" content="#f6f4ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/dash.css?v=20261264">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236a4cf5'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23d7ff3d' font-family='sans-serif' font-weight='800'>S</text></svg>">
+</head>
+<body>
+
+<!-- icon sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5v-5H9v5H4z"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9 5 3-5 3z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><rect x="3" y="6" width="12" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3z"/></symbol>
+  <symbol id="i-wand" viewBox="0 0 24 24"><path d="m4 20 10-10"/><path d="m14 4 1 2 2 1-2 1-1 2-1-2-2-1 2-1z"/><path d="M19 12l.7 1.3L21 14l-1.3.7L19 16l-.7-1.3L17 14l1.3-.7z"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11"/><path d="m7 11 5 5 5-5"/><path d="M4 20h16"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6"/><path d="M20 4v4h-4"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3 2.8-5 6-5s6 2 6 5"/><path d="M16 5.5a3 3 0 0 1 0 5.8"/><path d="M17 15.2c2.4.5 4 2.1 4 4.8"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.3c-.8.3-1 .9-1 1.8"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3"/><path d="m10 8 4 4-4 4"/><path d="M14 12H4"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4 4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.6.8-4 4 .9 5.6-4.9-2.6L7.1 19.4 8 13.8l-4-4L9.6 9z"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l2 3H4z"/><path d="M10 21h4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 9h18M7 5v4M12 5v4M17 5v4M7 19v-4M12 19v-4M17 19v-4"/></symbol>
+</svg>
+
+<div class="app">
+
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="side" id="side">
+    <div class="side-top">
+      <a class="brand" href="#/beranda">
+        <span class="brand-mark">S</span>
+        <span class="brand-name">Studio<em>Kilat</em></span>
+      </a>
+      <button class="side-close" id="sideClose" aria-label="Tutup menu"><svg><use href="#i-close"/></svg></button>
+    </div>
+
+    <nav class="side-nav" aria-label="Menu utama">
+      <a class="nav-item" data-route="beranda" href="#/beranda"><svg><use href="#i-home"/></svg><span data-i18n="nav.beranda">Beranda</span></a>
+      <a class="nav-item" data-route="gaya" href="#/gaya"><svg><use href="#i-grid"/></svg><span data-i18n="nav.gaya">Gaya</span></a>
+      <a class="nav-item" data-route="library" href="#/library"><svg><use href="#i-copy"/></svg><span data-i18n="nav.library">Prompt Library</span></a>
+      <a class="nav-item" data-route="lemo" href="#/lemo"><svg><use href="#i-film"/></svg><span data-i18n="nav.lemo">Lemo Opuscar</span></a>
+      <a class="nav-item" data-route="kelas" href="#/kelas"><svg><use href="#i-play"/></svg><span data-i18n="nav.tutorial">Tutorial</span></a>
+      <a class="nav-item" data-route="studio" href="#/studio"><svg><use href="#i-cam"/></svg><span data-i18n="nav.clip">Tempat Clip</span></a>
+      <a class="nav-item" data-route="racik" href="#/racik"><svg><use href="#i-wand"/></svg><span data-i18n="nav.racik">Racik</span></a>
+      <a class="nav-item" data-route="skill" href="#/skill"><svg><use href="#i-down"/></svg><span data-i18n="nav.skill">Skill</span></a>
+      <div class="side-sep"></div>
+      <a class="nav-item" data-route="update" href="#/update"><svg><use href="#i-refresh"/></svg><span data-i18n="nav.update">Update</span></a>
+      <a class="nav-item" data-route="karya" href="#/karya"><svg><use href="#i-users"/></svg><span data-i18n="nav.karya">Karya</span></a>
+      <a class="nav-item" data-route="bantuan" href="#/bantuan"><svg><use href="#i-help"/></svg><span data-i18n="nav.bantuan">Bantuan</span></a>
+    </nav>
+
+    <div class="side-foot">
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button type="button" data-lang="id" class="active">ID</button>
+        <button type="button" data-lang="en">EN</button>
+      </div>
+      <p class="side-note" data-i18n="side.free">Gratis, tanpa akun. Semua data di browser.</p>
+    </div>
+  </aside>
+  <div class="scrim" id="scrim" hidden></div>
+
+  <!-- ============ MAIN ============ -->
+  <div class="main">
+    <header class="topbar">
+      <button class="burger" id="burger" aria-label="Buka menu"><span></span><span></span><span></span></button>
+      <div class="crumb" id="crumb">Beranda</div>
+      <div class="topbar-right">
+        <div class="lang-switch sm" role="group" aria-label="Language">
+          <button type="button" data-lang="id" class="active">ID</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+
+      <!-- ---------- BERANDA ---------- -->
+      <section class="view" data-view="beranda">
+        <h1 class="greet" id="greet">Halo, <span>Kreator</span>.</h1>
+        <p class="sub" data-i18n="beranda.sub">Mau bikin video apa hari ini?</p>
+
+        <div class="welcome">
+          <div class="welcome-copy">
+            <span class="mini-tag light" data-i18n="beranda.eyebrow">Baru di sini? Mulai dari sini</span>
+            <h2 data-i18n-html="beranda.welcome">Selamat datang di<br>Studio Kilat</h2>
+            <p data-i18n="beranda.welcomeNote">Tutorial 1 dari 10 · 2 menit</p>
+            <a class="btn btn-neon" href="#/kelas"><span class="play-ico">▶</span> <span data-i18n="beranda.start">Buka tutorial</span></a>
+            <div class="welcome-progress">
+              <div class="bar"><span id="welcomeBar" style="--p:0%"></span></div>
+              <small id="doneSmall">0/10 selesai</small>
+            </div>
+            <ul class="welcome-list" id="nextLessons"></ul>
+            <a class="text-link" href="#/kelas" id="seeAllTut">Lihat semua tutorial</a>
+          </div>
+          <div class="welcome-card">
+            <span class="chip-lime" data-i18n="beranda.cardChip">1 dari 10 · Mulai di sini</span>
+            <h3 data-i18n-html="beranda.cardTitle">Mulai<br><mark>di sini</mark></h3>
+            <p data-i18n="beranda.cardNote">buka tutorialnya dulu, baru praktik</p>
+            <div class="wc-art">
+              <span class="wc-play">▶</span>
+              <span class="wc-logo">S</span>
+            </div>
+            <span class="wc-time">2:00</span>
+            <span class="badge-orange" data-i18n="beranda.cardBadge">mulai di sini</span>
+          </div>
+        </div>
+
+        <h2 class="block-title" data-i18n="beranda.three">Tiga langkah sampai video jadi</h2>
+        <div class="three">
+          <article class="three-card c1"><b>1</b><h3 data-i18n="beranda.three1">Pilih gaya</h3><p data-i18n="beranda.three1d">Tonton contohnya, pilih yang cocok sama konten lu.</p></article>
+          <article class="three-card c2"><b>2</b><h3 data-i18n="beranda.three2">Tempel prompt</h3><p data-i18n="beranda.three2d">Prompt sudah ada. Tinggal isi topik lu.</p></article>
+          <article class="three-card c3"><b>3</b><h3 data-i18n="beranda.three3">Upload hasilnya</h3><p data-i18n="beranda.three3d">Video jadi lengkap dengan suara dan subtitle.</p></article>
+        </div>
+
+        <div class="block-head">
+          <h2 class="block-title" data-i18n="beranda.gallery">Gaya pilihan buat lu</h2>
+          <a class="text-link" href="#/gaya" id="seeAllStyles">Lihat semua gaya →</a>
+        </div>
+        <div class="mini-gallery" id="miniGallery"></div>
+      </section>
+
+      <!-- ---------- GAYA ---------- -->
+      <section class="view" data-view="gaya" hidden>
+        <h1 class="page-title" data-i18n="nav.gaya">Gaya</h1>
+
+        <div class="filters">
+          <div class="chips" id="chips"></div>
+          <div class="search">
+            <svg><use href="#i-search"/></svg>
+            <input type="search" id="search" placeholder="Cari gaya, mis. sejar…" aria-label="Cari gaya" data-i18n-ph="gaya.search">
+          </div>
+        </div>
+
+        <div class="self-banner">
+          <div>
+            <h3 data-i18n="gaya.banner">Punya gaya sendiri?</h3>
+            <p data-i18n="gaya.bannerDesc">Kirim video referensi. AI meniru gayanya untuk topik lu.</p>
+          </div>
+          <a class="btn btn-neon btn-sm" href="#/racik" data-i18n="gaya.try">Coba</a>
+        </div>
+
+        <div id="styleSections"></div>
+        <div class="empty" id="emptyState" hidden>
+          <b data-i18n="gaya.empty">Nggak ketemu.</b>
+          <p data-i18n="gaya.emptyDesc">Coba kata kunci lain, atau lepas filter kategori.</p>
+        </div>
+      </section>
+
+      <!-- ---------- PROMPT LIBRARY ---------- -->
+      <section class="view" data-view="library" hidden>
+        <h1 class="page-title" data-i18n="nav.library">Prompt Library</h1>
+        <p class="sub" id="libSub"></p>
+
+        <div class="lib-controls">
+          <div class="search">
+            <svg><use href="#i-search"/></svg>
+            <input type="search" id="libSearch" placeholder="Cari prompt, tag, atau kreator…" data-i18n-ph="lib.search">
+          </div>
+          <div class="chips" id="libTags"></div>
+        </div>
+
+        <div class="lib-grid" id="libGrid"></div>
+        <div class="empty" id="libEmpty" hidden>
+          <b data-i18n="lib.empty">Nggak ada yang cocok.</b>
+          <p data-i18n="lib.emptyDesc">Coba kata kunci lain atau lepas filter tag.</p>
+        </div>
+        <p class="lib-credit" data-i18n="lib.credits">Data dan media dari prompt-motion.com.</p>
+      </section>
+
+      <!-- ---------- LEMO OPUSCAR ---------- -->
+      <section class="view" data-view="lemo" hidden>
+        <h1 class="page-title" data-i18n="nav.lemo">Lemo Opuscar</h1>
+        <p class="sub" id="lemoSub" data-i18n="lemo.sub">99 gaya film dari lemomo-ai/lemo-opuscar. Pilih gaya, prompt-nya langsung jadi.</p>
+
+        <div class="lib-controls">
+          <div class="search">
+            <svg><use href="#i-search"/></svg>
+            <input type="search" id="lemoSearch" placeholder="Cari gaya, mis. neon, krayon, peta." data-i18n-ph="lemo.search">
+          </div>
+          <div class="chips" id="lemoCats"></div>
+        </div>
+
+        <div class="lemo-grid" id="lemoGrid"></div>
+        <div class="empty" id="lemoEmpty" hidden>
+          <b data-i18n="lemo.empty">Nggak ada yang cocok.</b>
+          <p data-i18n="lemo.emptyDesc">Coba kata kunci lain atau lepas filter kategori.</p>
+        </div>
+        <p class="lib-credit" data-i18n="lemo.credit">99 gaya film dari LemoLab × Claude Opus 5.5. Prompt gaya CC BY-NC 4.0, tautan balik ke galeri aslinya.</p>
+      </section>
+
+      <!-- ---------- TUTORIAL ---------- -->
+      <section class="view" data-view="kelas" hidden>
+        <h1 class="page-title" data-i18n="nav.tutorial">Tutorial</h1>
+        <p class="sub" data-i18n="tut.sub">Sepuluh alur kerja, dari buka situs sampai karyamu tampil.</p>
+        <div class="kelas-top">
+          <div class="kelas-progress">
+            <strong id="kelasLabel">0 / 10 tutorial selesai</strong>
+            <div class="bar big"><span id="kelasBar" style="--p:0%"></span></div>
+          </div>
+          <div class="kelas-tabs" id="kelasTabs">
+            <button class="seg active" data-sec="semua" data-i18n="tut.all">Semua</button>
+            <button class="seg" data-sec="dasar" data-i18n="tut.tag.dasar">Dasar</button>
+            <button class="seg" data-sec="racik" data-i18n="tut.tag.racik">Racik</button>
+            <button class="seg" data-sec="ai" data-i18n="tut.tag.ai">AI</button>
+            <button class="seg" data-sec="skill" data-i18n="tut.tag.skill">Skill</button>
+            <button class="seg" data-sec="clip" data-i18n="tut.tag.clip">Clip</button>
+            <button class="seg" data-sec="lanjut" data-i18n="tut.tag.lanjut">Lanjut</button>
+          </div>
+        </div>
+        <div class="tut-list" id="lessonList"></div>
+      </section>
+
+      <!-- ---------- TEMPAT CLIP ---------- -->
+      <section class="view" data-view="studio" hidden>
+        <h1 class="page-title" data-i18n="nav.clip">Tempat Clip</h1>
+        <p class="sub" data-i18n="clip.sub">Cari momen paling rame, potong, unduh.</p>
+
+        <div class="clip-grid">
+          <div class="panel">
+            <label class="field"><span data-i18n="clip.source">Sumber</span>
+              <div class="src-row">
+                <input id="clUrl" type="url" placeholder="https://youtube.com/watch?v=..." spellcheck="false">
+                <button class="btn btn-purple btn-sm" id="clLoad" data-i18n="clip.load">Muat</button>
+              </div>
+              <em class="field-note" data-i18n="clip.sourceNote">Tempel link YouTube, atau taruh file video di kotak bawah.</em>
+            </label>
+
+            <label class="drop" id="drop">
+              <input type="file" id="file" accept="video/*" hidden>
+              <span class="drop-ico">⬆</span>
+              <strong data-i18n="clip.drop">Taruh file video di sini</strong>
+              <small data-i18n="clip.dropSub">atau klik buat pilih · MP4 / MOV / MKV · maks 500 MB</small>
+            </label>
+
+            <label class="field"><span data-i18n="clip.focus">Fokus momen <em>opsional</em></span>
+              <input id="clTopic" type="text" placeholder="mis. bagian lucu, reaksi kaget, penjelasan inti"></label>
+
+            <div class="setting-grid">
+              <label class="field"><span data-i18n="clip.duration">Durasi klip</span>
+                <select id="clDur">
+                  <option value="15">15 s</option>
+                  <option value="30" selected>30 s</option>
+                  <option value="60">60 s</option>
+                </select></label>
+              <label class="field"><span data-i18n="clip.momentCount">Jumlah momen</span>
+                <select id="clN">
+                  <option value="4">4</option>
+                  <option value="6" selected>6</option>
+                  <option value="10">10</option>
+                </select></label>
+            </div>
+
+            <div class="setting-grid">
+              <label class="field"><span data-i18n="clip.model">Model AI</span>
+                <select id="clModel">
+                  <option value="gemini-2.5-flash" selected>gemini-2.5-flash</option>
+                  <option value="gemini-2.5-flash-lite">gemini-2.5-flash-lite</option>
+                  <option value="gemini-2.0-flash">gemini-2.0-flash</option>
+                  <option value="gemini-2.0-flash-lite">gemini-2.0-flash-lite</option>
+                  <option value="gemini-1.5-flash">gemini-1.5-flash</option>
+                  <option value="gemini-2.5-pro">gemini-2.5-pro</option>
+                </select></label>
+              <label class="field"><span data-i18n="clip.transcript">Bahasa transkrip</span>
+                <select id="clLang">
+                  <option value="auto" selected data-i18n="clip.auto">Otomatis</option>
+                  <option value="id">Indonesia</option>
+                  <option value="en">English</option>
+                </select></label>
+            </div>
+
+            <button class="btn btn-purple full" id="clDetect" data-i18n="clip.find">Cari momen</button>
+            <p class="hint" id="clStatus"></p>
+
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="clip.moments">Momen ketemu</h3>
+              <span class="pill" id="clCount">0</span>
+            </div>
+            <div class="clip-list" id="clMoments">
+              <p class="hint" data-i18n="clip.pickFirst">Pilih video dulu, nanti momen paling ramai muncul di sini.</p>
+            </div>
+          </div>
+
+          <div class="panel">
+            <video id="clVideo" class="clip-video" controls playsinline preload="metadata" hidden></video>
+            <div class="clip-frame" id="clFrameWrap" hidden>
+              <iframe id="clFrame" title="YouTube preview" allow="accelerometer; autoplay; clipboard-write; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+            </div>
+            <div class="clip-empty" id="clEmpty">
+              <b data-i18n="clip.empty">Belum ada video</b>
+              <span data-i18n="clip.emptySub">Taruh file di sebelah, atau pilih salah satu momen.</span>
+            </div>
+
+            <div class="clip-detail" id="clDetail" hidden></div>
+
+            <div class="clip-range">
+              <label class="field"><span data-i18n="clip.start">Mulai</span>
+                <input id="clIn" type="text" inputmode="decimal" placeholder="00:00.0"></label>
+              <label class="field"><span data-i18n="clip.end">Selesai</span>
+                <input id="clOut" type="text" inputmode="decimal" placeholder="00:15.0"></label>
+              <label class="field"><span data-i18n="clip.len">Durasi</span>
+                <input id="clLen" type="text" readonly value="15.0 s"></label>
+            </div>
+
+            <div class="clip-actions">
+              <button class="btn btn-outline" id="clPlay" disabled data-i18n="clip.play">Putar momen</button>
+              <button class="btn btn-dark" id="clSave" disabled data-i18n="clip.download">Unduh klip</button>
+            </div>
+            <p class="hint" id="clSaveHint" data-i18n="clip.saveNote">File sendiri direkam jadi WebM. Link YouTube menghasilkan skrip yt-dlp.</p>
+
+            <details class="clip-tips">
+              <summary data-i18n="clip.tips">Tips</summary>
+              <ul>
+                <li data-i18n="clip.tip1">File sendiri diproses penuh di browser, nggak diunggah.</li>
+                <li data-i18n="clip.tip2">Link YouTube butuh key Gemini buat cari momen. Simpan di halaman Racik.</li>
+                <li data-i18n="clip.tip3">Klip 30 detik butuh 30 detik merekam. Jangan pindah tab.</li>
+              </ul>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- RACIK ---------- -->
+      <section class="view" data-view="racik" hidden>
+        <h1 class="page-title" data-i18n="nav.racik">Racik Prompt</h1>
+        <p class="sub" data-i18n="racik.sub">Bingung mau ngetik apa? Pilih-pilih, prompt-nya langsung jadi.</p>
+
+        <div class="racik-grid">
+          <div class="panel">
+            <label class="field"><span data-i18n="racik.mode">Mode gaya</span>
+              <select id="rcMode">
+                <option value="studio" data-i18n="racik.modeStudio">Studio Kilat saja (113 gaya)</option>
+                <option value="lemo" data-i18n="racik.modeLemo">Lemo Opuscar saja (99 gaya film)</option>
+                <option value="mix" data-i18n="racik.modeMix">Campur: Studio Kilat + Lemo</option>
+              </select>
+              <em class="field-note" id="rcModeNote" data-i18n="racik.modeNoteStudio">Prompt dibuat dari 113 gaya Studio Kilat.</em>
+            </label>
+            <label class="field" id="rcPackField"><span data-i18n="racik.pack">Paket</span>
+              <select id="rcCat"></select>
+            </label>
+            <label class="field" id="rcGayaField"><span data-i18n="racik.style">Gaya</span>
+              <select id="rcGaya"></select>
+            </label>
+            <label class="field" id="rcLemoField"><span data-i18n="racik.lemo">Gaya Lemo <em data-i18n="common.optional">opsional</em></span>
+              <select id="rcLemo">
+                <option value="" data-i18n="racik.lemoNone">Tanpa gaya Lemo</option>
+              </select>
+              <em class="field-note" data-i18n="racik.lemoNote">99 gaya film dari Lemo-Opuscar. Kalau dipilih, arahan visualnya ikut masuk ke prompt.</em>
+              <em class="field-note lemo-on" id="rcLemoOn" hidden></em>
+            </label>
+            <label class="field"><span data-i18n="racik.topic">Topik</span>
+              <input id="rcTopik" type="text" placeholder="mis. kenapa termos tahan panas 12 jam">
+            </label>
+            <div class="setting-grid">
+              <label class="field"><span>Durasi</span>
+                <select id="rcDurasi"><option value="15">15 detik</option><option value="30" selected>30 detik</option><option value="45">45 detik</option><option value="60">60 detik</option></select>
+              </label>
+              <label class="field"><span>Gaya bahasa</span>
+                <select id="rcBahasa"><option>santai</option><option>formal</option><option>lucu</option></select>
+              </label>
+            </div>
+            <button class="btn btn-purple full" id="rcBuild" data-i18n="racik.build">Buat prompt</button>
+            <p class="hint">Prompt otomatis bawa instruksi skill: folder, engine, dan langkah render.</p>
+
+            <details class="ai-box" id="aiBox">
+              <summary><span data-i18n="racik.ai">Rapikan pakai AI</span> <small data-i18n="common.optional">opsional</small></summary>
+              <div class="ai-body">
+                <label class="field"><span>Layanan</span>
+                  <select id="aiProvider">
+                    <option value="gratis">Gratis tanpa key (Pollinations)</option>
+                    <option value="gemini">Gemini (gratis)</option>
+                    <option value="openrouter">OpenRouter (model :free)</option>
+                    <option value="custom">Custom OpenAI-compatible</option>
+                  </select>
+                </label>
+                <label class="field" id="aiKeyWrap"><span>API key</span>
+                  <input id="aiKey" type="password" autocomplete="off" placeholder="tempel key di sini">
+                </label>
+                <label class="field"><span>Model</span>
+                  <input id="aiModel" type="text" list="aiModels" autocomplete="off" spellcheck="false">
+                  <datalist id="aiModels"></datalist>
+                </label>
+                <label class="field" id="aiBaseWrap" hidden><span>Base URL</span>
+                  <input id="aiBase" type="text" autocomplete="off" spellcheck="false" placeholder="https://host/v1">
+                </label>
+                <button class="btn btn-dark full" id="aiRun" data-i18n="racik.run">Jalankan ke AI</button>
+                <p class="hint" id="aiHint">Key cuma disimpan di browser ini, nggak dikirim ke mana-mana selain ke layanannya.</p>
+                <p class="hint ai-links">Ambil key gratis:
+                  <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Google AI Studio</a> ·
+                  <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">OpenRouter</a>
+                </p>
+              </div>
+            </details>
+          </div>
+          <div class="panel">
+            <div class="panel-head">
+              <h3 class="panel-title" data-i18n="racik.result">Hasil</h3>
+              <button class="btn btn-ghost btn-sm" id="rcCopy" data-i18n="common.copy">Salin</button>
+            </div>
+            <textarea class="out" id="rcOut" spellcheck="false" placeholder="Prompt lu bakal muncul di sini…"></textarea>
+
+            <div class="racik-ref" id="rcRef" hidden>
+              <div class="panel-head">
+                <h3 class="panel-title" data-i18n="racik.refTitle">Referensi gaya</h3>
+                <span class="pill" id="rcRefMode">Studio Kilat</span>
+              </div>
+              <div class="rc-ref-grid" id="rcRefGrid">
+                <div class="rc-ref-slot" id="rcRefStudio">
+                  <div class="rc-ref-label">
+                    <span class="pill" id="rcRefName">—</span>
+                    <span class="pill hp" data-i18n="racik.refStudio">Studio Kilat</span>
+                  </div>
+                  <div class="rc-ref-frame">
+                    <video id="rcVideo" class="rc-ref-video" controls playsinline muted loop preload="metadata"></video>
+                    <span class="rc-ref-empty" id="rcRefEmpty" hidden>Tidak ada klip untuk gaya ini.</span>
+                  </div>
+                  <p class="hint" id="rcRefHint">Klip 10 detik dari galeri resmi — acuan gerak, kamera, dan warna.</p>
+                </div>
+                <div class="rc-ref-slot" id="rcRefLemo" hidden>
+                  <div class="rc-ref-label">
+                    <span class="pill" id="rcLemoRefName">—</span>
+                    <span class="pill hp lemo-pill" data-i18n="racik.refLemo">Lemo Opuscar</span>
+                  </div>
+                  <div class="rc-ref-frame rc-ref-wide">
+                    <video id="rcLemoVideo" class="rc-ref-video rc-ref-film" controls playsinline muted loop preload="metadata"></video>
+                    <span class="rc-ref-empty" id="rcLemoRefEmpty" hidden>Gaya film ini belum punya video demo.</span>
+                  </div>
+                  <p class="hint" id="rcLemoRefHint"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- SKILL ---------- -->
+      <section class="view" data-view="skill" hidden>
+        <h1 class="page-title" data-i18n="nav.skill">Skill</h1>
+        <p class="sub" data-i18n="skill.sub">5 paket skill. Pilih paketnya, unduh, tempel ke AI. Detail family ada di dalam tiap paket.</p>
+        <div class="skill-grid" id="skillGrid"></div>
+        <div class="note">
+          <b>Catatan:</b> 5 paket, 72 folder skill di <code>.agents/skills/</code>, 113/113 gaya tercover.
+          Paket: Motion Graphics, Motion 3D, Video Editor, Mesin Sinema, Bonus + workflow.
+        </div>
+      </section>
+
+      <!-- ---------- UPDATE ---------- -->
+      <section class="view" data-view="update" hidden>
+        <h1 class="page-title" data-i18n="nav.update">Update</h1>
+        <p class="sub" data-i18n="update.sub">Gaya baru, skill baru, tutorial baru. Semua gratis, tanpa akun.</p>
+        <div class="timeline" id="timeline"></div>
+      </section>
+
+      <!-- ---------- KARYA ---------- -->
+      <section class="view" data-view="karya" hidden>
+        <h1 class="page-title" data-i18n="nav.karya">Karya</h1>
+        <p class="sub" data-i18n="karya.sub">Kumpulan karyamu sendiri: nama, judul, deskripsi, prompt.</p>
+
+        <div class="karya-bar">
+          <button class="btn btn-purple" id="karyaAdd">＋ <span data-i18n="karya.add">Tambah karya</span></button>
+          <span class="hint" id="karyaCount"></span>
+        </div>
+
+        <form class="panel karya-form" id="karyaForm" hidden>
+          <div class="setting-grid">
+            <label class="field"><span data-i18n="karya.name">Nama</span>
+              <input id="karyaNama" type="text" maxlength="40" required placeholder="nama lu">
+              <em class="field-note" data-i18n="karya.noteName">Nama ini dipakai buat sapaan di beranda.</em>
+            </label>
+            <label class="field"><span data-i18n="karya.title">Judul karya</span>
+              <input id="karyaJudul" type="text" maxlength="80" required placeholder="mis. Termos 12 jam">
+            </label>
+          </div>
+          <label class="field"><span data-i18n="karya.desc">Deskripsi</span>
+            <textarea id="karyaDesc" rows="3" maxlength="400" placeholder="proses, alat, atau catatan singkat"></textarea>
+          </label>
+          <label class="field"><span data-i18n="karya.prompt">Prompt <em data-i18n="common.optional">opsional</em></span>
+            <textarea id="karyaPrompt" rows="4" placeholder="tempel prompt yang dipakai"></textarea>
+          </label>
+          <div class="setting-grid">
+            <label class="field"><span data-i18n="karya.link">Link video <em data-i18n="common.optional">opsional</em></span>
+              <input id="karyaLink" type="url" placeholder="https://...">
+            </label>
+            <label class="field"><span data-i18n="karya.cover">URL cover <em data-i18n="common.optional">opsional</em></span>
+              <input id="karyaCover" type="url" placeholder="https://...jpg">
+            </label>
+          </div>
+          <div class="karya-form-foot">
+            <button class="btn btn-purple" type="submit" data-i18n="karya.save">Simpan karya</button>
+            <button class="btn btn-outline" type="button" id="karyaCancel" data-i18n="common.cancel">Batal</button>
+          </div>
+        </form>
+
+        <div class="karya-grid" id="karyaGrid"></div>
+        <div class="empty" id="karyaEmpty" hidden>
+          <b data-i18n="karya.empty">Belum ada karya. Tambah yang pertama.</b>
+          <p data-i18n="karya.emptyDesc">Nama, judul, deskripsi, prompt. Semua tersimpan di browser ini.</p>
+        </div>
+      </section>
+
+      <!-- ---------- BANTUAN ---------- -->
+      <section class="view" data-view="bantuan" hidden>
+        <h1 class="page-title">Bantuan</h1>
+        <p class="sub">Langkah perbaikan cepat, plus chat admin kalau masih mentok.</p>
+        <div class="help-grid">
+          <div class="panel">
+            <h3 class="panel-title">Masalah umum</h3>
+            <details><summary>Klip nggak mau ke-download</summary><p>Unduhan klip pakai perekaman browser, jadi tab harus tetap kebuka dan video ikut diputar. Pakai Chrome atau Edge, dan jangan pindah tab.</p></details>
+            <details><summary>Hasil nggak sesuai prompt</summary><p>Tambahkan satu arahan konkret: warna, kamera, atau tempo. Hindari prompt terlalu panjang.</p></details>
+            <details><summary>Karya atau favorit hilang</summary><p>Semua data disimpan di localStorage browser ini. Kalau riwayat atau data situs dibersihkan, isinya ikut hilang. Nggak ada server yang menyimpan cadangan.</p></details>
+            <details><summary>Halaman kebuka tapi kosong</summary><p>Pastikan dibuka lewat http, bukan file://. Contoh: jalankan <code>python -m http.server 5180</code> di folder situs, lalu buka http://127.0.0.1:5180.</p></details>
+          </div>
+          <div class="panel contact">
+            <span class="mini-tag">Butuh bantuan?</span>
+            <h3>Tanya langsung</h3>
+            <p>Kirim screenshot error dan langkah yang bikin error-nya muncul. Nggak perlu akun atau email khusus.</p>
+            <a class="btn btn-purple full" href="https://wa.me/6280000000000">Buka WhatsApp</a>
+            <a class="btn btn-outline full" href="mailto:halo@studiokilat.id">Kirim email</a>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ---------- MODAL GAYA ---------- -->
+<div class="modal" id="styleModal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="mTitle">
+    <button class="modal-close" id="modalClose" aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    <div class="modal-head">
+      <div class="thumb big art-1" id="mArt">
+        <video id="mVideo" class="modal-video" controls playsinline preload="metadata" muted loop></video>
+        <span class="thumb-name" id="mArtName">ARSIP</span>
+        <span class="thumb-time" id="mArtTime">0:10</span>
+      </div>
+      <div>
+        <span class="mini-tag" id="mCat">Motion Graphics</span>
+        <h3 id="mTitle">ARSIP</h3>
+        <p id="mDesc">—</p>
+        <div class="pill-row">
+          <span class="pill hp" id="mDevice">Bisa dari HP</span>
+          <span class="pill" id="mCount">0 prompt</span>
+        </div>
+        <p class="modal-skill" id="mSkill"></p>
+        <div class="fx-grid" id="mFx"></div>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-fields">
+        <label class="field"><span>Topik video</span><input id="mTopik" placeholder="mis. sejarah kereta api di Jawa"></label>
+        <label class="field"><span>Durasi</span><select id="mDurasi"><option value="15">15 detik</option><option value="30" selected>30 detik</option><option value="45">45 detik</option><option value="60">60 detik</option></select></label>
+      </div>
+      <textarea class="out tall" id="mPrompt" spellcheck="false"></textarea>
+    </div>
+    <div class="modal-foot">
+      <button class="btn btn-outline btn-sm" id="mMake">Buat ulang</button>
+      <button class="btn btn-neon btn-sm" id="mCopy">Salin prompt</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<!-- ---------- MODAL LIBRARY ---------- -->
+<div class="modal" id="libModal" hidden>
+  <div class="modal-card lib-modal-card" role="dialog" aria-modal="true" aria-labelledby="libTitle">
+    <button class="modal-close" data-lib-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    <div class="lib-modal-head">
+      <div class="lib-video-wrap">
+        <video id="libVideo" controls playsinline muted loop preload="none"></video>
+        <div class="lib-video-fallback" id="libVideoFallback" hidden>
+          <span data-i18n="lib.noVideo">Preview nggak bisa dimuat.</span>
+        </div>
+      </div>
+      <div class="lib-modal-meta">
+        <h3 id="libTitle">—</h3>
+        <p class="lib-author"><b id="libAuthor">—</b> <a id="libHandle" href="#" target="_blank" rel="noopener">@—</a></p>
+        <div class="pill-row" id="libPills"></div>
+        <p class="hint" id="libStats"></p>
+        <a class="text-link" id="libSource" href="#" target="_blank" rel="noopener" data-i18n="lib.source">Lihat sumber</a>
+      </div>
+    </div>
+    <div class="lib-prompts" id="libPrompts"></div>
+    <div class="modal-foot">
+      <button class="btn btn-outline btn-sm" id="libCopyAll" data-i18n="lib.copyAll">Salin semua prompt</button>
+      <button class="btn btn-neon btn-sm" id="libCustomize" data-i18n="lib.customize">Customize</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- MODAL CUSTOMIZE ---------- -->
+<div class="modal" id="cusModal" hidden>
+  <div class="modal-card cus-card" role="dialog" aria-modal="true" aria-labelledby="cusTitle">
+    <button class="modal-close" data-cus-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    <h3 id="cusTitle" data-i18n="cus.title">Customize prompt</h3>
+    <p class="sub" data-i18n="cus.sub">Prompt library dijadikan dasar, lalu diganti sesuai kebutuhanmu.</p>
+    <p class="hint" id="cusCredit"></p>
+
+    <div class="cus-grid">
+      <div class="cus-fields">
+        <label class="field"><span data-i18n="cus.subject">Subjek</span>
+          <input id="cusSubject" type="text" placeholder="mis. termos stainless 1 liter" data-i18n-ph="cus.placeholderSubject"></label>
+        <label class="field"><span data-i18n="cus.action">Aksi / detail</span>
+          <input id="cusAction" type="text" placeholder="mis. uap keluar, kopi dituang" data-i18n-ph="cus.placeholderAction"></label>
+        <label class="field"><span data-i18n="cus.setting">Setting</span>
+          <input id="cusSetting" type="text" placeholder="mis. meja kayu, pagi" data-i18n-ph="cus.placeholderSetting"></label>
+        <label class="field"><span data-i18n="cus.camera">Kamera</span>
+          <input id="cusCamera" type="text" placeholder="mis. close-up 50mm, dolly pelan" data-i18n-ph="cus.placeholderCamera"></label>
+        <div class="setting-grid">
+          <label class="field"><span data-i18n="cus.mood">Mood</span>
+            <input id="cusMood" type="text" placeholder="cinematic"></label>
+          <label class="field"><span data-i18n="cus.duration">Durasi</span>
+            <select id="cusDur"><option value="10">10 s</option><option value="15" selected>15 s</option><option value="30">30 s</option><option value="60">60 s</option></select></label>
+        </div>
+        <div class="setting-grid">
+          <label class="field"><span data-i18n="cus.ratio">Rasio</span>
+            <select id="cusRatio"><option value="9:16" selected>9:16</option><option value="16:9">16:9</option><option value="1:1">1:1</option><option value="4:5">4:5</option></select></label>
+          <label class="field"><span data-i18n="cus.lang">Bahasa output</span>
+            <select id="cusLang"><option value="id">Indonesia</option><option value="en">English</option></select></label>
+        </div>
+      </div>
+      <div class="cus-out">
+        <label class="field"><span data-i18n="cus.result">Prompt jadi</span>
+          <textarea class="out tall" id="cusOut" spellcheck="false"></textarea></label>
+        <div class="cus-actions">
+          <button class="btn btn-purple btn-sm" id="cusCopy" data-i18n="cus.copy">Salin prompt</button>
+          <button class="btn btn-outline btn-sm" id="cusSaveKarya" data-i18n="cus.saveKarya">Simpan ke Karya</button>
+          <button class="btn btn-ghost btn-sm" id="cusReset" data-i18n="cus.reset">Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- MODAL LEMO ---------- -->
+<div class="modal" id="lemoModal" hidden>
+  <div class="modal-card lemo-modal" role="dialog" aria-modal="true" aria-labelledby="lemoTitle">
+    <button class="modal-close" data-lemo-close aria-label="Tutup"><svg><use href="#i-close"/></svg></button>
+    <div class="lemo-head">
+      <span class="mini-tag" id="lemoCat">-</span>
+      <span class="lemo-num" id="lemoNum">01</span>
+    </div>
+    <h3 id="lemoTitle">-</h3>
+    <p class="lemo-film" id="lemoFilm"></p>
+
+    <div class="lemo-media">
+      <video id="lemoVideo" playsinline muted loop controls preload="none" hidden></video>
+      <div class="lemo-vfallback" id="lemoVideoFallback" hidden>
+        <b data-i18n="lemo.videoFail">Video nggak bisa dimuat.</b>
+        <a id="lemoVideoLink" href="#" target="_blank" rel="noopener" data-i18n="lemo.videoOpen">Buka file video</a>
+      </div>
+      <div class="lemo-stills" id="lemoStills"></div>
+    </div>
+
+    <p class="lemo-line" id="lemoLine"></p>
+    <div class="pill-row" id="lemoPills"></div>
+    <p class="hint" id="lemoUses"></p>
+
+    <div class="modal-fields">
+      <label class="field"><span data-i18n="lemo.topic">Topik video</span>
+        <input id="lemoTopic" type="text" placeholder="mis. cara kerja termos 12 jam" data-i18n-ph="lemo.topicPh"></label>
+      <label class="field"><span data-i18n="lemo.duration">Durasi</span>
+        <select id="lemoDur"><option value="15">15 s</option><option value="30" selected>30 s</option><option value="45">45 s</option><option value="60">60 s</option></select></label>
+    </div>
+    <textarea class="out tall" id="lemoPrompt" spellcheck="false"></textarea>
+    <div class="modal-foot">
+      <a class="btn btn-outline btn-sm" id="lemoSource" href="#" target="_blank" rel="noopener" data-i18n="lemo.page">Halaman gaya</a>
+      <button class="btn btn-outline btn-sm" id="lemoCopy" data-i18n="lemo.copy">Salin prompt</button>
+      <button class="btn btn-neon btn-sm" id="lemoRacik" data-i18n="lemo.racik">Kirim ke Racik</button>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- MODAL BAHASA ---------- -->
+<div class="modal" id="langModal" hidden>
+  <div class="modal-card lang-card" role="dialog" aria-modal="true" aria-labelledby="langTitle">
+    <h3 id="langTitle" data-i18n="lang.title">Mau pakai bahasa apa?</h3>
+    <p class="sub" data-i18n="lang.desc">Pilih bahasa buat antarmuka.</p>
+    <div class="lang-options">
+      <button class="lang-option" data-pick-lang="id">
+        <b>Bahasa Indonesia</b>
+        <span data-i18n="lang.idNote">Semua label, tombol, dan menu dalam bahasa Indonesia.</span>
+        <em>ID</em>
+      </button>
+      <button class="lang-option" data-pick-lang="en">
+        <b>English</b>
+        <span data-i18n="lang.enNote">Labels, buttons and menus in English.</span>
+        <em>EN</em>
+      </button>
+    </div>
+    <button class="btn btn-purple full" id="langStart" data-i18n="lang.start">Mulai</button>
+  </div>
+</div>
+
+<script src="data/gaya.js?v=20261264"></script>
+<script src="data/fx.js?v=20261264"></script>
+<script src="data/clips.js?v=20261264"></script>
+<script src="data/i18n.js?v=20261264"></script>
+<script src="data/library.js?v=20261264"></script>
+<script src="data/lemo.js?v=20261264"></script>
+<script src="assets/dash.js?v=20261264"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

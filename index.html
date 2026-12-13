@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio Kilat — gratis, tanpa akun</title>
+<meta name="description" content="Studio Kilat: 113 gaya video, prompt library, tempat clip, dan tutorial. Gratis, tanpa akun, semua di browser.">
+<meta name="theme-color" content="#f6f4ff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236a4cf5'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23d7ff3d' font-family='sans-serif' font-weight='800'>S</text></svg>">
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #f6f4ff; color: #171331;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+    padding: 24px;
+  }
+  .card { text-align: center; display: grid; gap: 14px; justify-items: center; }
+  .logo {
+    width: 74px; height: 74px; border-radius: 22px; background: #6a4cf5;
+    display: grid; place-items: center; color: #d7ff3d; font-size: 40px; font-weight: 800;
+    box-shadow: 0 14px 30px #6a4cf540;
+  }
+  h1 { margin: 0; font-size: 26px; letter-spacing: -.02em; }
+  p { margin: 0; font-size: 14px; color: #6f6987; }
+  .bar { width: 180px; height: 6px; border-radius: 999px; background: #e6e1f7; overflow: hidden; }
+  .bar span { display: block; height: 100%; width: 40%; border-radius: 999px; background: #6a4cf5; animation: run 1s ease-in-out infinite alternate; }
+  @keyframes run { from { transform: translateX(-20%); } to { transform: translateX(160%); } }
+  a { color: #6a4cf5; font-weight: 700; font-size: 13px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="logo">S</div>
+  <h1>Studio Kilat</h1>
+  <p>Gratis, tanpa akun. Buka dashboard…</p>
+  <div class="bar"><span></span></div>
+  <a href="dashboard.html#/beranda">Buka dashboard</a>
+</div>
+<script>
+  location.replace('dashboard.html#/beranda');
+</script>
+</body>
+</html>
