@@ -130,8 +130,8 @@ UI Skill sekarang menampilkan 5 kartu paket; 12 family lama ada di dalam `<detai
 
 | paket | Family | Folder tambahan | Gaya |
 |---|---|---|---|
-| Motion Graphics | `motion`, `explainer`, `pixelcore` | minimalistic-graphics, graph, map-route, breakdown, stick-figure, captions | 48 |
-| Motion 3D | `threejs`, `kacaurus`, `cartoon-3d-short` | zach-d-films, shorts-cartoon-3d, minecraft-story, minecraft-shorts | 29 |
+| Motion Graphics | `motion`, `explainer`, `pixelcore` | minimalistic-graphics, graph, map-route, breakdown, stick-figure, captions | 49 |
+| Motion 3D | `threejs`, `kacaurus`, `cartoon-3d-short` | zach-d-films, shorts-cartoon-3d, minecraft-story, minecraft-shorts | 28 |
 | Video Editor | `editor` | captions | 31 |
 | Mesin Sinema | `sinema` | — | 3 |
 | Bonus + workflow | `blender`, `ketik`, `superpowers`, `discovery` | 12 skill prinsip animasi (`*-mastery`) | 2 |
@@ -142,8 +142,8 @@ Racik juga pakai 5 paket: pilih paket → dropdown gaya otomatis terfilter ke ga
 
 | family | Folder skill | Menutup |
 |---|---|---|
-| `kacaurus` | `animasi-figur-balok-3d` | VOXELVERSE, PIXELSTORY, KOTAK, HUSH (4) |
-| `pixelcore` | `pixelcore` | TERMINAL, PIKSEL, MABAR, CHAT, MISI, INTERFACE, SYSTEM (7) |
+| `kacaurus` | `animasi-figur-balok-3d` | VOXELVERSE, KOTAK, HUSH (3) |
+| `pixelcore` | `pixelcore` | TERMINAL, PIKSEL, MABAR, CHAT, MISI, INTERFACE, SYSTEM, PIXELSTORY (8) |
 | `cartoon-3d-short` | `cartoon-3d-short` | FLATLIFE, PENDAR, LIDI ×2, BABAD, CINÉSTORY 3D, STORYBOOK (7) |
 | `motion` | `hyperframes`, `figma`, `motion-art-direction`, `video-motion-graphics`, `after-effects`, `animation-principles`, `color-motion`, `shot-composition`, `logo-animation`, `motion-background`, `motion-effects`, `remotion-video` (12) | 21 gaya tipografi/grafis/horor/dokumenter |
 | `explainer` | `explainer-video`, `diagram-animation`, `whiteboard-animation`, `isometric-animation`, `vox-explainer`, `animated-chart` (6) | 20 gaya explainer, cutaway, iso, data |

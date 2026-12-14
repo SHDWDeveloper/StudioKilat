@@ -84,7 +84,7 @@ E. Langkah render: file yang dibuat, perintah/script dari skill, format output, 
 
   const styles = [
 
-    /* ============ MOTION GRAPHICS (42) ============ */
+    /* ============ MOTION GRAPHICS (43) ============ */
     S('ARSIP', 'mg', 'Bongkar sejarah kayak detektif yang lagi buka berkas kasus.',
       'Meja kasus: foto hitam-putih, benang merah, cap RAHASIA, peta lipat. Kamera top-down menyusuri dokumen lalu zoom ke detail. SFX kertas, mesin tik.', 1, 1, 'explainer'),
     S('BLUEPRINT', 'mg', 'Bedah cara kerja mesin lewat gambar teknik yang menggambar sendiri.',
@@ -170,11 +170,11 @@ E. Langkah render: file yang dibuat, perintah/script dari skill, format output, 
     S('JELAGA', 'mg', 'Horor peringatan darurat: semua HP berbunyi, semua lampu harus padam.',
       'Peringatan darurat: HP serentak berbunyi, lampu padam, ruang gelap, teks alarm. Kamera cepat, cut panic. SFX alarm, getar.', 1, 1, 'motion'),
 
-    /* ============ MOTION 3D (29) ============ */
+    /* ============ MOTION 3D (28) ============ */
     S('VOXELVERSE', 'm3', 'Dunia miniatur 3D dari balok voxel, hidup seperti film.',
       'Dunia voxel: blok kecil warna cerah, karakter balok, diorama hidup. Kamera orbit makro, depth of field. SFX klik blok, ambient ceria.', 7, 1, 'kacaurus'),
-    S('PIXELSTORY', 'm3', 'Kisah tokoh pixel art yang hangat, dengan kedalaman sinematik.',
-      'Pixel art 3D: sprite voxel hangat, cahaya sinematik, kabut, cerita. Kamera dolly pelan, close-up. SFX 8-bit lembut, piano.', 6, 1, 'kacaurus'),
+    S('PIXELSTORY', 'mg', 'Kisah pixel art berlapis, nyala dari cahaya 2D yang dihitung.',
+      'Pixel art berlapis dari mesin pixelcore: depth plane dengan parallax, tiap permukaan punya shape, form, dan material sendiri, cahaya 2D dihitung lalu dikunci ke palet bertingkat. Sprite digambar dari kode, tanpa sprite sheet, tanpa balok 3D. Kamera geser per lapisan, close-up di tokoh. SFX 8-bit lembut, piano.', 6, 1, 'pixelcore'),
     S('PAPERWORLD', 'm3', 'Diorama kertas buatan tangan yang bergerak seperti film pendek.',
       'Diorama kertas: lipatan, tekstur serat, bayangan lembut, miniatur. Kamera orbit pelan, makro. SFX kertas, gunting.', 3, 1, 'threejs'),
     S('CHARACTER FLOW', 'm3', 'Tokoh 3D ekspresif memerankan voice-over kamu.',
@@ -596,6 +596,7 @@ E. Langkah render: file yang dibuat, perintah/script dari skill, format output, 
   ];
 
   const changelog = [
+    { date: 'Des 2026', title: 'PIXELSTORY pindah ke mesin pixelcore', body: 'PIXELSTORY bukan lagi voxel 3D. Gaya itu sekarang pakai metode pixelcore: satu frame disusun dari lapisan depth plane yang punya parallax, tiap permukaan punya shape, form, dan material sendiri, lalu cahaya 2D dihitung dari sumber nyata dan dikunci ke palet bertingkat. Tidak ada sprite sheet, tidak ada balok 3D, semua digambar dari kode. Kartunya pindah ke paket Motion Graphics, skill-nya ganti ke family pixelcore dengan brief engine WebGL2, dan spek teknisnya ikut: key jendela 3400K plus satu lampu praktis 2600K, hard pixel shadow 1-2 px, gradasi lewat dither, snap palet 32 warna.' },
     { date: 'Des 2026', title: 'Bahasa kamera masuk Racik', body: 'Hasil analisa lima reel referensi: 24 angle kamera, 12 gerak kamera, 10 gaya sutradara, dan 20 animasi teks sekarang jadi panel Bahasa kamera di Racik. Pilih angle, gerak, sutradara, dan animasi teks, lalu blok kamera ikut ke semua mode — Studio, Lemo, dan Campur — dan menang atas aturan shot bawaan gaya kalau bentrok. Tiap angle bawa tinggi kamera dalam meter, tiap sutradara bawa rasio layar dan look-nya, tiap animasi teks bawa satu kalimat teknis. Ada juga centang Mode realistis 3D berisi lima aturan yang bikin render 3D berhenti terlihat palsu: noise dan kotoran di tiap material, path tracing dengan satu matahari dan langit yang memantul, kamera 1,6 m sejajar mata dengan lensa 22 mm, tiga variasi tekstur per permukaan, dan bayangan berwarna plus ambient occlusion tipis. Pilihan disimpan di browser.' },
     { date: 'Des 2026', title: 'Lemo masuk paket Skill + Racik dirapikan', body: 'Halaman Skill sekarang punya paket keenam: Lemo Opuscar. Sekali klik, satu file markdown berisi 99 gaya film, peta 15 kategori, prompt dasar, aturan render, dan blok arahan visual per gaya lengkap dengan tautan video, poster, dan halaman resmi. Racik juga dirapikan: ada Mode gaya dengan tiga pilihan — Studio Kilat saja, Lemo saja, atau Campur. Di mode Campur, gaya film masuk sebagai blok lapisan visual tepat setelah ARAH VISUAL dengan urutan menang yang tegas: struktur, durasi, dan format tetap ikut gaya Studio Kilat, palet dan tempo ikut gaya film. Di mode Lemo saja, prompt dibangun murni dari gaya film, tanpa skill dan angka lighting Studio Kilat. Panel Referensi gaya ikut mode: Studio Kilat menampilkan klip gerak 10 detik, Lemo menampilkan video demo film, dan Campur menampilkan dua-duanya berdampingan. Pilihan mode disimpan di browser, penanda gaya aktif selalu kelihatan, dan prompt langsung disusun ulang setiap pilihan diganti.' },
     { date: 'Des 2026', title: 'Lemo Opuscar: 99 gaya film', body: 'Halaman Lemo Opuscar berisi 99 gaya film dari lemomo-ai/lemo-opuscar dalam 15 kategori: edit dokumenter, lukis, sketsa, kerajinan, cetak, tipografi, diagram garis, kartun, game, film tape, layar, cahaya, 3D miniatur, instrumen, dan data peta. Tiap kartu membuka rincian gaya, contoh film, durasi, dan prompt siap pakai. Kartu punya poster dan pemutar video demo film 1280×720 yang baru dimuat saat dibuka, plus empat still sebagai acuan visual. Pilih topik, prompt jadi, lalu kirim ke Racik. Di Racik ada pilihan Gaya Lemo yang menambahkan arahan visual ke prompt utama.' },
