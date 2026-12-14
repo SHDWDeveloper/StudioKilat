@@ -69,7 +69,7 @@
     if (currentRoute() === 'library') renderLibrary();
 if (currentRoute() === 'lemo') renderLemo();
 if (currentRoute() === 'skill') renderSkills();
-if (currentRoute() === 'racik') applyRacikMode();
+if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     if (currentRoute() === 'karya') renderKarya();
     if ($('#crumb')) $('#crumb').textContent = routeTitle(currentRoute());
     if (!silent) toast(T('lang.switched'));
@@ -160,6 +160,7 @@ if (currentRoute() === 'racik') applyRacikMode();
       deskripsi: String(style.desc || '').replace(/\.\s*$/, ''),
       look: style.look || '',
       lemoBlock: '',
+      kameraBlock: '',
       skillBlock: skillBlock(fam),
       light: fx.light,
       bloom: fx.bloom,
@@ -1865,6 +1866,62 @@ if (currentRoute() === 'racik') applyRacikMode();
   /* ============================================================
      RACIK
      ============================================================ */
+  const CAM = window.KAMERA || { angles: [], moves: [], directors: [], texts: [], block: () => '' };
+
+  function fillCameraSelects(force) {
+    const opt = (v, label) => `<option value="${v}">${label}</option>`;
+    const keep = (sel) => (document.querySelector(sel) ? document.querySelector(sel).value : '');
+    const vals = { a: keep('#rcAngle'), m: keep('#rcMove'), d: keep('#rcDirector'), t: keep('#rcText') };
+    if ($('#rcAngle') && (force || $('#rcAngle').options.length <= 1)) {
+      $('#rcAngle').innerHTML = opt('', T('racik.camAuto'))
+        + CAM.angles.map((a) => opt(a.id, `${a.n} · ${a.idn}`)).join('');
+      $('#rcAngle').value = vals.a;
+    }
+    if ($('#rcMove') && (force || $('#rcMove').options.length <= 1)) {
+      $('#rcMove').innerHTML = opt('', T('racik.camAuto'))
+        + CAM.moves.map((m) => opt(m.id, `${m.n} · ${m.idn}`)).join('');
+      $('#rcMove').value = vals.m;
+    }
+    if ($('#rcDirector') && (force || $('#rcDirector').options.length <= 1)) {
+      $('#rcDirector').innerHTML = opt('', T('racik.camNone'))
+        + CAM.directors.map((d) => opt(d.id, `${d.n} · ${d.ar}`)).join('');
+      $('#rcDirector').value = vals.d;
+    }
+    if ($('#rcText') && (force || $('#rcText').options.length <= 1)) {
+      $('#rcText').innerHTML = opt('', T('racik.camNone'))
+        + CAM.texts.map((t) => opt(t.id, `${t.n} · ${t.note}`)).join('');
+      $('#rcText').value = vals.t;
+    }
+  }
+
+  function camSel() {
+    return {
+      angle: $('#rcAngle') ? $('#rcAngle').value : '',
+      move: $('#rcMove') ? $('#rcMove').value : '',
+      director: $('#rcDirector') ? $('#rcDirector').value : '',
+      text: $('#rcText') ? $('#rcText').value : '',
+      real: $('#rcReal') ? $('#rcReal').checked : false
+    };
+  }
+
+  function camBlock() {
+    const sel = camSel();
+    if (!sel.angle && !sel.move && !sel.director && !sel.text && !sel.real) return '';
+    try { localStorage.setItem('sk_racik_cam', JSON.stringify(sel)); } catch {}
+    return CAM.block(sel);
+  }
+
+  function restoreCam() {
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem('sk_racik_cam') || 'null'); } catch {}
+    if (!saved) return;
+    if ($('#rcAngle') && CAM.byId(CAM.angles, saved.angle)) $('#rcAngle').value = saved.angle;
+    if ($('#rcMove') && CAM.byId(CAM.moves, saved.move)) $('#rcMove').value = saved.move;
+    if ($('#rcDirector') && CAM.byId(CAM.directors, saved.director)) $('#rcDirector').value = saved.director;
+    if ($('#rcText') && CAM.byId(CAM.texts, saved.text)) $('#rcText').value = saved.text;
+    if ($('#rcReal')) $('#rcReal').checked = !!saved.real;
+  }
+
   function fillRacikStyles() {
     const pack = D.packs.find((p) => p.id === $('#rcCat').value) || D.packs[0];
     const list = packStyles(pack);
@@ -1880,6 +1937,8 @@ if (currentRoute() === 'racik') applyRacikMode();
         .map((p) => `<option value="${p.id}">${p.name}</option>`).join('');
     }
     if ($('#rcGaya').options.length === 0) fillRacikStyles();
+    fillCameraSelects();
+    restoreCam();
     if ($('#rcMode')) {
       let saved = 'studio';
       try { saved = localStorage.getItem('sk_racik_mode') || 'studio'; } catch {}
@@ -2011,6 +2070,7 @@ if (currentRoute() === 'racik') applyRacikMode();
       deskripsi: String(style.desc || '').replace(/\.\s*$/, ''),
       look: style.look,
       lemoBlock: lemo ? lemoRacikBlock(lemo) : '',
+      kameraBlock: camBlock(),
       skillBlock: skillBlock(fam),
       topik: $('#rcTopik').value.trim() || T('racik.topicFallback'),
       durasi: $('#rcDurasi').value,
@@ -2032,6 +2092,7 @@ if (currentRoute() === 'racik') applyRacikMode();
     const dur = $('#rcDurasi').value;
     const bahasa = $('#rcBahasa').value;
     const topik = $('#rcTopik').value.trim() || T('racik.topicFallback');
+    const cam = camBlock();
     return [
       `Kamu sutradara animasi dan motion designer profesional. Bikin video ${dur} detik, format 9:16 (1080x1920), 30 fps, bahasa ${bahasa}, gaya film "${s.name}"${s.cn ? ' (' + s.cn + ')' : ''} — ${s.line}`,
       '',
@@ -2047,6 +2108,7 @@ if (currentRoute() === 'racik') applyRacikMode();
       '- Tanpa model video, tanpa footage stok, tanpa stok foto.',
       '- Aset yang butuh raster digambar ulang secara prosedural, bukan ditempel.',
       '',
+      ...(cam ? [cam, ''] : []),
       'TOPIK:',
       topik,
       '',
@@ -2118,6 +2180,11 @@ if (currentRoute() === 'racik') applyRacikMode();
     applyRacikMode();
     if ($('#rcOut').value.trim()) buildRacik();
   });
+  ['#rcAngle', '#rcMove', '#rcDirector', '#rcText'].forEach((sel) => {
+    const el = $(sel);
+    if (el) el.addEventListener('change', () => { if ($('#rcOut').value.trim()) buildRacik(); });
+  });
+  if ($('#rcReal')) $('#rcReal').addEventListener('change', () => { if ($('#rcOut').value.trim()) buildRacik(); });
 
   $('#rcBuild').addEventListener('click', buildRacik);
   $('#rcCopy').addEventListener('click', () => {
@@ -2351,6 +2418,7 @@ if (currentRoute() === 'racik') applyRacikMode();
           topik: 'contoh topik video', durasi: 30, bahasa: 'santai',
           gaya: '(pilih gaya)', deskripsi: 'gaya pilihan lu', look: '(blok look gaya)',
           lemoBlock: '',
+          kameraBlock: '',
           skillBlock: skillBlock(skill)
         });
     return [
@@ -2413,6 +2481,7 @@ if (currentRoute() === 'racik') applyRacikMode();
           topik: 'contoh topik video', durasi: 30, bahasa: 'santai',
           gaya: pack.name, deskripsi: pack.desc, look: catById(pack.cat).look,
           lemoBlock: '',
+          kameraBlock: '',
           skillBlock: skillBlock(fams[0])
         });
     return [

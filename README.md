@@ -61,9 +61,32 @@ Prompt = **master** + **blok skill** + **blok look per gaya** + **blok spek tekn
     berdampingan, klip Studio Kilat di kiri, video film Lemo di kanan.
 - Modal "Pakai gaya ini" menggabungkan keempatnya, lalu topik + durasi disuntik.
 
+### Bahasa kamera
+
+Panel lipat **Bahasa kamera** di Racik menyuntik blok `{kameraBlock}` di semua mode
+(Studio, Lemo, Campur). Isinya dipilih dari `data/kamera.js`:
+
+| Pilihan | Jumlah | Isi |
+|---|---|---|
+| Angle kamera | 24 | Eye Level, High/Low Angle, Bird's/Worm's Eye, Dutch, OTS, POV, ECU, Cowboy, Flat Lay, Through the Frame, Reflection Shot, dst. |
+| Gerak kamera | 12 | Pan, Tilt, Dolly In/Out, Truck, Pedestal, Crane, Orbit, Whip Pan, Rack Focus, Dolly Zoom, Drone Reveal |
+| Gaya sutradara | 10 | Wes Anderson, Kubrick, Tarantino, Wong Kar-wai, Nolan, Villeneuve, Michael Bay, Edgar Wright, Zack Snyder, Tim Burton |
+| Animasi teks | 20 | Typewriter, Fade-Up, Blur-In, Tracking Expand, Word Stagger, Mask-Reveal, Counter-Up, Scramble, RGB Glitch, Liquid Fill, 3D Extrude, Letter Flip, dst. |
+
+Tiap angle bawa tinggi kamera dalam meter, tiap gerak bawa satu kalimat teknis bahasa Inggris,
+tiap sutradara bawa rasio layar dan look-nya. Blok ini menyatakan **menang atas aturan shot
+bawaan gaya** kalau bentrok, jadi satu angle dan satu gerak per shot.
+
+Centang **Mode realistis 3D** untuk menambah lima aturan yang bikin render 3D berhenti terlihat
+seperti game HP jadul: noise + kotoran + variasi roughness di tiap material, path tracing dengan
+satu matahari dan langit yang memantul, kamera 1,6 m sejajar mata dengan lensa 22 mm, tiga variasi
+tekstur per permukaan, dan bayangan berwarna plus ambient occlusion tipis.
+
+Pilihan disimpan di `sk_racik_cam` dan dipulihkan saat halaman dibuka lagi.
+
 Placeholder: `{topik}`, `{durasi}`, `{bahasa}`, `{gaya}`, `{deskripsi}`, `{look}`, `{lemoBlock}`,
-`{skillBlock}`, `{light}`, `{bloom}`, `{atmos}`, `{shadow}`, `{blur}`, `{grade}`.
-`{lemoBlock}` diisi string kosong saat tidak ada gaya film dipilih.
+`{kameraBlock}`, `{skillBlock}`, `{light}`, `{bloom}`, `{atmos}`, `{shadow}`, `{blur}`, `{grade}`.
+`{lemoBlock}` dan `{kameraBlock}` diisi string kosong saat tidak ada yang dipilih.
 
 ## Racik pakai AI (BYO key)
 

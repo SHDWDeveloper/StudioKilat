@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/dash.css?v=20261264">
+<link rel="stylesheet" href="assets/dash.css?v=20261266">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%236a4cf5'/><text x='50' y='68' font-size='54' text-anchor='middle' fill='%23d7ff3d' font-family='sans-serif' font-weight='800'>S</text></svg>">
 </head>
 <body>
@@ -369,6 +369,25 @@
                 <select id="rcBahasa"><option>santai</option><option>formal</option><option>lucu</option></select>
               </label>
             </div>
+            <details class="cam-box" id="rcCamBox">
+              <summary><span data-i18n="racik.cam">Bahasa kamera</span> <small data-i18n="common.optional">opsional</small></summary>
+              <div class="cam-body">
+                <p class="hint" data-i18n="racik.camNote">Pilih angle, gerak, dan gaya sutradara. Blok ini menang atas aturan shot bawaan gaya kalau bentrok.</p>
+                <label class="field"><span data-i18n="racik.angle">Angle kamera</span>
+                  <select id="rcAngle"><option value="" data-i18n="racik.camAuto">Ikut gaya saja</option></select>
+                </label>
+                <label class="field"><span data-i18n="racik.move">Gerak kamera</span>
+                  <select id="rcMove"><option value="" data-i18n="racik.camAuto">Ikut gaya saja</option></select>
+                </label>
+                <label class="field"><span data-i18n="racik.director">Gaya sutradara</span>
+                  <select id="rcDirector"><option value="" data-i18n="racik.camNone">Tanpa acuan sutradara</option></select>
+                </label>
+                <label class="field"><span data-i18n="racik.textAnim">Animasi teks</span>
+                  <select id="rcText"><option value="" data-i18n="racik.camNone">Tanpa animasi khusus</option></select>
+                </label>
+                <label class="check-row"><input type="checkbox" id="rcReal"><span data-i18n="racik.real">Mode realistis 3D — noise, kotoran, path tracing, kamera 1,6 m lensa 22 mm</span></label>
+              </div>
+            </details>
             <button class="btn btn-purple full" id="rcBuild" data-i18n="racik.build">Buat prompt</button>
             <p class="hint">Prompt otomatis bawa instruksi skill: folder, engine, dan langkah render.</p>
 
@@ -703,15 +722,19 @@
   </div>
 </div>
 
-<script src="data/gaya.js?v=20261264"></script>
-<script src="data/fx.js?v=20261264"></script>
-<script src="data/clips.js?v=20261264"></script>
-<script src="data/i18n.js?v=20261264"></script>
-<script src="data/library.js?v=20261264"></script>
-<script src="data/lemo.js?v=20261264"></script>
-<script src="assets/dash.js?v=20261264"></script>
+<script src="data/gaya.js?v=20261266"></script>
+<script src="data/fx.js?v=20261266"></script>
+<script src="data/clips.js?v=20261266"></script>
+<script src="data/i18n.js?v=20261266"></script>
+<script src="data/library.js?v=20261266"></script>
+<script src="data/lemo.js?v=20261266"></script>
+<script src="data/kamera.js?v=20261266"></script>
+<script src="assets/dash.js?v=20261266"></script>
 </body>
 </html>
+
+
+
 
 
 

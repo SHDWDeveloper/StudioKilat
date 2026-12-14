@@ -47,6 +47,8 @@ SPESIFIKASI TEKNIS (pakai angka ini, jangan kira-kira):
 - Blur / depth of field: {blur}
 - Colorgrade: {grade}
 
+{kameraBlock}
+
 TOPIK:
 {topik}
 
@@ -594,6 +596,7 @@ E. Langkah render: file yang dibuat, perintah/script dari skill, format output, 
   ];
 
   const changelog = [
+    { date: 'Des 2026', title: 'Bahasa kamera masuk Racik', body: 'Hasil analisa lima reel referensi: 24 angle kamera, 12 gerak kamera, 10 gaya sutradara, dan 20 animasi teks sekarang jadi panel Bahasa kamera di Racik. Pilih angle, gerak, sutradara, dan animasi teks, lalu blok kamera ikut ke semua mode — Studio, Lemo, dan Campur — dan menang atas aturan shot bawaan gaya kalau bentrok. Tiap angle bawa tinggi kamera dalam meter, tiap sutradara bawa rasio layar dan look-nya, tiap animasi teks bawa satu kalimat teknis. Ada juga centang Mode realistis 3D berisi lima aturan yang bikin render 3D berhenti terlihat palsu: noise dan kotoran di tiap material, path tracing dengan satu matahari dan langit yang memantul, kamera 1,6 m sejajar mata dengan lensa 22 mm, tiga variasi tekstur per permukaan, dan bayangan berwarna plus ambient occlusion tipis. Pilihan disimpan di browser.' },
     { date: 'Des 2026', title: 'Lemo masuk paket Skill + Racik dirapikan', body: 'Halaman Skill sekarang punya paket keenam: Lemo Opuscar. Sekali klik, satu file markdown berisi 99 gaya film, peta 15 kategori, prompt dasar, aturan render, dan blok arahan visual per gaya lengkap dengan tautan video, poster, dan halaman resmi. Racik juga dirapikan: ada Mode gaya dengan tiga pilihan — Studio Kilat saja, Lemo saja, atau Campur. Di mode Campur, gaya film masuk sebagai blok lapisan visual tepat setelah ARAH VISUAL dengan urutan menang yang tegas: struktur, durasi, dan format tetap ikut gaya Studio Kilat, palet dan tempo ikut gaya film. Di mode Lemo saja, prompt dibangun murni dari gaya film, tanpa skill dan angka lighting Studio Kilat. Panel Referensi gaya ikut mode: Studio Kilat menampilkan klip gerak 10 detik, Lemo menampilkan video demo film, dan Campur menampilkan dua-duanya berdampingan. Pilihan mode disimpan di browser, penanda gaya aktif selalu kelihatan, dan prompt langsung disusun ulang setiap pilihan diganti.' },
     { date: 'Des 2026', title: 'Lemo Opuscar: 99 gaya film', body: 'Halaman Lemo Opuscar berisi 99 gaya film dari lemomo-ai/lemo-opuscar dalam 15 kategori: edit dokumenter, lukis, sketsa, kerajinan, cetak, tipografi, diagram garis, kartun, game, film tape, layar, cahaya, 3D miniatur, instrumen, dan data peta. Tiap kartu membuka rincian gaya, contoh film, durasi, dan prompt siap pakai. Kartu punya poster dan pemutar video demo film 1280×720 yang baru dimuat saat dibuka, plus empat still sebagai acuan visual. Pilih topik, prompt jadi, lalu kirim ke Racik. Di Racik ada pilihan Gaya Lemo yang menambahkan arahan visual ke prompt utama.' },
     { date: 'Des 2026', title: 'Gratis, tanpa akun, dua bahasa', body: 'Login dihapus total. Dashboard langsung terbuka; saat pertama masuk muncul pilihan bahasa Indonesia atau English yang bisa diganti kapan saja. Semua label, tombol, dan form ikut bahasa pilihan. Karya sekarang milikmu sendiri: isi nama, judul, deskripsi, prompt, link video, dan cover, lalu simpan atau hapus. Nama yang diisi dipakai buat sapaan di beranda.' },

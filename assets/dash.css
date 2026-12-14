@@ -1796,3 +1796,12 @@ textarea.out.tall { min-height: 260px; }
 .rc-ref-film { max-width: 100%; width: 100%; aspect-ratio: 16 / 9; max-height: none; }
 .pill.lemo-pill { background: #eef7f3; color: #0f8f6f; }
 .rc-ref-slot .hint { margin-top: 0; }
+
+/* racik - bahasa kamera */
+.cam-box { margin: 14px 0 0; border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; background: #faf8ff; }
+.cam-box > summary { cursor: pointer; font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+.cam-box > summary small { font-weight: 500; color: var(--muted); }
+.cam-body { display: grid; gap: 12px; margin-top: 12px; }
+.cam-body .hint { margin: 0; }
+.check-row { display: flex; align-items: flex-start; gap: 8px; font-size: 13px; line-height: 1.45; color: var(--ink); }
+.check-row input { margin-top: 2px; accent-color: #6b4ce6; width: 16px; height: 16px; }
