@@ -2128,7 +2128,14 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
       `B. Kode render lengkap, langsung jalan, output ${dur} detik 1080x1920 30 fps.`,
       'C. Daftar aset yang digambar dari kode: bentuk, tekstur, font.',
       'D. Musik: BPM, mood, instrumen, referensi.',
-      'E. Langkah render: file yang dibuat, perintah, format output.'
+      'E. Langkah render: file yang dibuat, perintah, format output.',
+      '',
+      'PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):',
+      '- index.html di akar zip + folder aset di sebelahnya. Tanpa server, tanpa build step.',
+      '- Wajib ada window.renderAtTime(t): gambar frame detik ke-t langsung, tanpa menunggu requestAnimationFrame.',
+      '- Semua waktu dihitung dari t. Frame ke-n identik tiap kali diminta.',
+      '- Satu kanvas ukuran tetap, preserveDrawingBuffer aktif untuk WebGL.',
+      '- Audio satu file di akar zip; durasi video mengikuti panjang audio.'
     ].join('\n');
   }
 

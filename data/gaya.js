@@ -67,7 +67,16 @@ A. Naskah per shot: nomor | detik | visual | teks layar | suara/SFX | ekspresi.
 B. Prompt render per shot (English, 40-60 kata): subject, action, setting, camera, lens, lighting, palette, style, negative prompt.
 C. Daftar aset: model, tekstur, ikon, font.
 D. Musik: BPM, mood, instrumen, referensi.
-E. Langkah render: file yang dibuat, perintah/script dari skill, format output, durasi render.`;
+E. Langkah render: file yang dibuat, perintah/script dari skill, format output, durasi render.
+
+PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):
+- Struktur: index.html di akar zip, plus folder aset di sebelahnya. Tanpa server, tanpa build step.
+- index.html wajib punya window.renderAtTime(t): satu fungsi yang menggambar frame detik ke-t secara langsung, tanpa menunggu requestAnimationFrame dan tanpa animasi berjalan sendiri.
+- Semua waktu dihitung dari t, bukan dari Date.now, performance.now, atau counter internal. Frame ke-n harus identik tiap kali diminta.
+- Kanvas tunggal, ukuran tetap sesuai target, preserveDrawingBuffer aktif untuk WebGL.
+- Audio satu file di akar zip. Durasi video mengikuti panjang audio.
+- Tanpa dependensi CDN wajib; pustaka yang dipakai harus ikut di dalam zip.
+- Total durasi tepat {durasi} detik, frame terakhir = detik {durasi}.`;
 
   /* ---------- helper biar data ringkas ---------- */
   const slug = (s) => s.toLowerCase()
