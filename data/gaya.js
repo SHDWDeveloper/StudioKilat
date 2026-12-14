@@ -68,15 +68,7 @@ B. Prompt render per shot (English, 40-60 kata): subject, action, setting, camer
 C. Daftar aset: model, tekstur, ikon, font.
 D. Musik: BPM, mood, instrumen, referensi.
 E. Langkah render: file yang dibuat, perintah/script dari skill, format output, durasi render.
-
-PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):
-- Struktur: index.html di akar zip, plus folder aset di sebelahnya. Tanpa server, tanpa build step.
-- index.html wajib punya window.renderAtTime(t): satu fungsi yang menggambar frame detik ke-t secara langsung, tanpa menunggu requestAnimationFrame dan tanpa animasi berjalan sendiri.
-- Semua waktu dihitung dari t, bukan dari Date.now, performance.now, atau counter internal. Frame ke-n harus identik tiap kali diminta.
-- Kanvas tunggal, ukuran tetap sesuai target, preserveDrawingBuffer aktif untuk WebGL.
-- Audio satu file di akar zip. Durasi video mengikuti panjang audio.
-- Tanpa dependensi CDN wajib; pustaka yang dipakai harus ikut di dalam zip.
-- Total durasi tepat {durasi} detik, frame terakhir = detik {durasi}.`;
+{renderBlock}`;
 
   /* ---------- helper biar data ringkas ---------- */
   const slug = (s) => s.toLowerCase()
@@ -605,6 +597,7 @@ PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):
   ];
 
   const changelog = [
+    { date: 'Des 2026', title: 'Render MP4 di browser', body: 'Halaman Render baru mengubah zip proyek jadi MP4 tanpa server: unggah zip, halaman memeriksa kontrak (index.html di akar, window.renderAtTime(t), satu kanvas, audio satu file), lalu merender frame per frame pakai WebCodecs dan mp4-muxer. Ada preset TikTok, Shorts, YouTube, dan preview; log render, progress bar, tombol batal, dan zip contoh untuk latihan. Di Racik ada centang Render via web: kalau aktif, prompt minta kode dalam satu zip siap render; kalau mati, blok kontrak tidak dikirim. Pilihan diingat browser.' },
     { date: 'Des 2026', title: 'PIXELSTORY pindah ke mesin pixelcore', body: 'PIXELSTORY bukan lagi voxel 3D. Gaya itu sekarang pakai metode pixelcore: satu frame disusun dari lapisan depth plane yang punya parallax, tiap permukaan punya shape, form, dan material sendiri, lalu cahaya 2D dihitung dari sumber nyata dan dikunci ke palet bertingkat. Tidak ada sprite sheet, tidak ada balok 3D, semua digambar dari kode. Kartunya pindah ke paket Motion Graphics, skill-nya ganti ke family pixelcore dengan brief engine WebGL2, dan spek teknisnya ikut: key jendela 3400K plus satu lampu praktis 2600K, hard pixel shadow 1-2 px, gradasi lewat dither, snap palet 32 warna.' },
     { date: 'Des 2026', title: 'Bahasa kamera masuk Racik', body: 'Hasil analisa lima reel referensi: 24 angle kamera, 12 gerak kamera, 10 gaya sutradara, dan 20 animasi teks sekarang jadi panel Bahasa kamera di Racik. Pilih angle, gerak, sutradara, dan animasi teks, lalu blok kamera ikut ke semua mode — Studio, Lemo, dan Campur — dan menang atas aturan shot bawaan gaya kalau bentrok. Tiap angle bawa tinggi kamera dalam meter, tiap sutradara bawa rasio layar dan look-nya, tiap animasi teks bawa satu kalimat teknis. Ada juga centang Mode realistis 3D berisi lima aturan yang bikin render 3D berhenti terlihat palsu: noise dan kotoran di tiap material, path tracing dengan satu matahari dan langit yang memantul, kamera 1,6 m sejajar mata dengan lensa 22 mm, tiga variasi tekstur per permukaan, dan bayangan berwarna plus ambient occlusion tipis. Pilihan disimpan di browser.' },
     { date: 'Des 2026', title: 'Lemo masuk paket Skill + Racik dirapikan', body: 'Halaman Skill sekarang punya paket keenam: Lemo Opuscar. Sekali klik, satu file markdown berisi 99 gaya film, peta 15 kategori, prompt dasar, aturan render, dan blok arahan visual per gaya lengkap dengan tautan video, poster, dan halaman resmi. Racik juga dirapikan: ada Mode gaya dengan tiga pilihan — Studio Kilat saja, Lemo saja, atau Campur. Di mode Campur, gaya film masuk sebagai blok lapisan visual tepat setelah ARAH VISUAL dengan urutan menang yang tegas: struktur, durasi, dan format tetap ikut gaya Studio Kilat, palet dan tempo ikut gaya film. Di mode Lemo saja, prompt dibangun murni dari gaya film, tanpa skill dan angka lighting Studio Kilat. Panel Referensi gaya ikut mode: Studio Kilat menampilkan klip gerak 10 detik, Lemo menampilkan video demo film, dan Campur menampilkan dua-duanya berdampingan. Pilihan mode disimpan di browser, penanda gaya aktif selalu kelihatan, dan prompt langsung disusun ulang setiap pilihan diganti.' },

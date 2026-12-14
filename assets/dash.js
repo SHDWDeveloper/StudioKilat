@@ -71,6 +71,7 @@ if (currentRoute() === 'lemo') renderLemo();
 if (currentRoute() === 'skill') renderSkills();
 if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     if (currentRoute() === 'karya') renderKarya();
+    if (currentRoute() === 'render') renderRender();
     if ($('#crumb')) $('#crumb').textContent = routeTitle(currentRoute());
     if (!silent) toast(T('lang.switched'));
   }
@@ -174,12 +175,12 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
   const catById = (id) => D.cats.find((c) => c.id === id) || { id, label: id, color: '#6a4cf5' };
 
   /* ---------------- routing ---------------- */
-  const routes = ['beranda', 'gaya', 'library', 'lemo', 'kelas', 'studio', 'racik', 'skill', 'update', 'karya', 'bantuan'];
+  const routes = ['beranda', 'gaya', 'library', 'lemo', 'kelas', 'studio', 'racik', 'skill', 'render', 'update', 'karya', 'bantuan'];
 
   function routeTitle(r) {
     const map = {
       beranda: 'nav.beranda', gaya: 'nav.gaya', library: 'nav.library', lemo: 'nav.lemo', kelas: 'nav.tutorial',
-      studio: 'nav.clip', racik: 'nav.racik', skill: 'nav.skill', update: 'nav.update',
+      studio: 'nav.clip', racik: 'nav.racik', skill: 'nav.skill', render: 'nav.render', update: 'nav.update',
       karya: 'nav.karya', bantuan: 'nav.bantuan'
     };
     return T(map[r] || 'nav.beranda');
@@ -211,6 +212,7 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     if (route === 'lemo') renderLemo();
     if (route === 'kelas') renderKelas();
     if (route === 'skill') renderSkills();
+    if (route === 'render') renderRender();
     if (route === 'update') renderUpdate();
     if (route === 'studio') renderStudioStatic();
     if (route === 'racik') renderRacik();
@@ -1417,6 +1419,7 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     closeLib();
     toast(T('cus.saved'));
     if (currentRoute() === 'karya') renderKarya();
+    if (currentRoute() === 'render') renderRender();
   });
 
   /* ============================================================
@@ -1944,6 +1947,11 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
       try { saved = localStorage.getItem('sk_racik_mode') || 'studio'; } catch {}
       if (['studio', 'lemo', 'mix'].includes(saved)) $('#rcMode').value = saved;
     }
+    if ($('#rcWeb')) {
+      let web = true;
+      try { web = localStorage.getItem('sk_racik_web') !== '0'; } catch {}
+      $('#rcWeb').checked = web;
+    }
     updateRacikRef();
     applyRacikMode();
   }
@@ -2048,6 +2056,26 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     hintEl.textContent = T('racik.refHintLemo', { film: s.film, dur: fmtDur(s.dur) });
   }
 
+  function racikWeb() {
+    return $('#rcWeb') ? $('#rcWeb').checked : true;
+  }
+
+  /* Blok kontrak zip. Kalau toggle "render via web" mati, blok ini tidak dikirim. */
+  function renderBlockText(dur) {
+    return [
+      'PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):',
+      '- Struktur: index.html di akar zip, plus folder aset di sebelahnya. Tanpa server, tanpa build step.',
+      '- index.html wajib punya window.renderAtTime(t): satu fungsi yang menggambar frame detik ke-t secara langsung, tanpa menunggu requestAnimationFrame dan tanpa animasi berjalan sendiri.',
+      '- Semua waktu dihitung dari t, bukan dari Date.now, performance.now, atau counter internal. Frame ke-n harus identik tiap kali diminta.',
+      '- Kanvas tunggal, ukuran tetap sesuai target, preserveDrawingBuffer aktif untuk WebGL.',
+      '- Audio satu file di akar zip. Durasi video mengikuti panjang audio.',
+      '- Tanpa dependensi CDN wajib; pustaka yang dipakai harus ikut di dalam zip.',
+      `- Total durasi tepat ${dur} detik, frame terakhir = detik ${dur}.`,
+      '',
+      'Hasil akhir: satu zip yang bisa langsung diunggah ke halaman Render Studio Kilat dan keluar sebagai MP4.'
+    ].join('\n');
+  }
+
   function buildRacik() {
     const mode = racikMode();
     if (mode === 'lemo') {
@@ -2071,6 +2099,7 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
       look: style.look,
       lemoBlock: lemo ? lemoRacikBlock(lemo) : '',
       kameraBlock: camBlock(),
+      renderBlock: racikWeb() ? renderBlockText($('#rcDurasi').value) : '',
       skillBlock: skillBlock(fam),
       topik: $('#rcTopik').value.trim() || T('racik.topicFallback'),
       durasi: $('#rcDurasi').value,
@@ -2082,7 +2111,7 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
       blur: fx.blur,
       grade: fx.grade
     });
-    $('#rcOut').value = out.replace(/\n{3,}/g, '\n\n');
+    $('#rcOut').value = out.replace(/\n{3,}/g, '\n\n').trimEnd();
     toast(T(lemo ? 'racik.readyLemo' : 'racik.ready', { name: lemo ? lemo.name : style.name }));
   }
 
@@ -2129,13 +2158,7 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
       'C. Daftar aset yang digambar dari kode: bentuk, tekstur, font.',
       'D. Musik: BPM, mood, instrumen, referensi.',
       'E. Langkah render: file yang dibuat, perintah, format output.',
-      '',
-      'PAKET RENDER (harus bisa di-zip dan langsung jadi MP4):',
-      '- index.html di akar zip + folder aset di sebelahnya. Tanpa server, tanpa build step.',
-      '- Wajib ada window.renderAtTime(t): gambar frame detik ke-t langsung, tanpa menunggu requestAnimationFrame.',
-      '- Semua waktu dihitung dari t. Frame ke-n identik tiap kali diminta.',
-      '- Satu kanvas ukuran tetap, preserveDrawingBuffer aktif untuk WebGL.',
-      '- Audio satu file di akar zip; durasi video mengikuti panjang audio.'
+      ...(racikWeb() ? ['', renderBlockText(dur)] : [])
     ].join('\n');
   }
 
@@ -2192,6 +2215,10 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
     if (el) el.addEventListener('change', () => { if ($('#rcOut').value.trim()) buildRacik(); });
   });
   if ($('#rcReal')) $('#rcReal').addEventListener('change', () => { if ($('#rcOut').value.trim()) buildRacik(); });
+  if ($('#rcWeb')) $('#rcWeb').addEventListener('change', () => {
+    try { localStorage.setItem('sk_racik_web', $('#rcWeb').checked ? '1' : '0'); } catch {}
+    if ($('#rcOut').value.trim()) buildRacik();
+  });
 
   $('#rcBuild').addEventListener('click', buildRacik);
   $('#rcCopy').addEventListener('click', () => {
@@ -2633,6 +2660,139 @@ if (currentRoute() === 'racik') { applyRacikMode(); fillCameraSelects(true); }
         <div><h3>${c.title}</h3><p>${c.body}</p></div>
       </article>
     `).join('');
+  }
+
+  /* ============================================================
+     RENDER MP4 (browser)
+     ============================================================ */
+  let rnBound = false;
+
+  function rnLog(msg) { if (window.RENDERER) RENDERER.logLine($('#rnLog'), msg); }
+
+  function rnStatus(text) { if ($('#rnStatus')) $('#rnStatus').textContent = text; }
+
+  function rnBar(pct) { if ($('#rnBar')) $('#rnBar').style.width = `${Math.max(0, Math.min(100, pct))}%`; }
+
+  function rnFacts(text) { if ($('#rnFacts')) $('#rnFacts').textContent = text; }
+
+  function rnReadForm() {
+    const [w, h] = ($('#rnRes').value || '1080x1920').split('x').map(Number);
+    const start = Math.max(0, Number($('#rnStart').value) || 0);
+    const end = Math.max(start + 0.2, Number($('#rnEnd').value) || start + 5);
+    return {
+      width: w, height: h,
+      fps: Number($('#rnFps').value) || 30,
+      bitrate: Number($('#rnBitrate').value) || 6000000,
+      start, end
+    };
+  }
+
+  function rnLoadFile(file) {
+    if (!window.RENDERER) { rnStatus(T('render.noLib')); return; }
+    if (!file) return;
+    $('#rnFileName').textContent = file.name;
+    $('#rnRender').disabled = true;
+    rnStatus(T('render.loading'));
+    rnBar(0);
+
+    RENDERER.openZip(file, rnLog).then(async (info) => {
+      const mount = await RENDERER.mount($('#rnFrame'), rnLog);
+      const total = RENDERER.state.duration || 5;
+      if ($('#rnEnd')) $('#rnEnd').value = Math.max(0.5, Math.round(total * 10) / 10);
+      if ($('#rnBadge')) $('#rnBadge').textContent = mount.scrub ? `${mount.width || '?'}×${mount.height || '?'}` : T('render.noScrub');
+      const canRender = mount.canvas && mount.scrub;
+      $('#rnRender').disabled = !canRender;
+      rnFacts(T('render.factsReady', {
+        files: info.count,
+        canvas: mount.canvas ? `${mount.width}×${mount.height}` : '—',
+        audio: info.audio || '—',
+        scrub: mount.scrub ? 'renderAtTime' : '—'
+      }));
+      rnStatus(canRender ? T('render.ready') : T('render.cantRender'));
+      if (!mount.scrub) rnLog('renderAtTime tidak ditemukan — proyek ini tidak bisa di-scrub per frame.');
+    }).catch((err) => {
+      rnLog(`Gagal: ${err.message}`);
+      rnStatus(err.message);
+    });
+  }
+
+  async function rnStartRender() {
+    if (!window.RENDERER) return;
+    const form = rnReadForm();
+    const btn = $('#rnRender');
+    const cancel = $('#rnCancel');
+    RENDERER.state.cancel = false;
+    btn.disabled = true;
+    if (cancel) cancel.hidden = false;
+    rnBar(0);
+    rnStatus(T('render.working'));
+    try {
+      const { blob, frames } = await RENDERER.renderMp4(form, {
+        onLog: rnLog,
+        onProgress: (pct, label) => { rnBar(pct); rnStatus(label); }
+      });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const base = ($('#rnFileName').textContent || 'studio-kilat').replace(/\.zip$/i, '');
+      a.href = url;
+      a.download = `${base}-${form.width}x${form.height}.mp4`;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(url), 8000);
+      rnBar(100);
+      rnStatus(T('render.done', { frames, mb: (blob.size / 1e6).toFixed(2) }));
+      toast(T('render.done', { frames, mb: (blob.size / 1e6).toFixed(2) }));
+    } catch (err) {
+      rnLog(`Gagal: ${err.message}`);
+      rnStatus(err.message);
+    } finally {
+      btn.disabled = false;
+      if (cancel) cancel.hidden = true;
+      RENDERER.state.cancel = false;
+    }
+  }
+
+  function renderRender() {
+    if (rnBound || !$('#rnFile')) return;
+    rnBound = true;
+    $('#rnFile').addEventListener('change', (e) => rnLoadFile(e.target.files && e.target.files[0]));
+    const drop = $('#rnDrop');
+    if (drop) {
+      ['dragenter', 'dragover'].forEach((ev) => drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.add('over');
+      }));
+      ['dragleave', 'drop'].forEach((ev) => drop.addEventListener(ev, (e) => {
+        e.preventDefault();
+        drop.classList.remove('over');
+      }));
+      drop.addEventListener('drop', (e) => {
+        const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (f) rnLoadFile(f);
+      });
+    }
+    if ($('#rnPreset')) $('#rnPreset').addEventListener('change', () => {
+      const v = $('#rnPreset').value;
+      if (!v || v === 'manual') return;
+      const [size, fps] = v.split(':');
+      const [w, h] = size.split('x');
+      $('#rnRes').innerHTML = [...$('#rnRes').options].map((o) => o.outerHTML).join('');
+      const opt = [...$('#rnRes').options].find((o) => o.value === `${w}x${h}`);
+      if (opt) $('#rnRes').value = opt.value;
+      else {
+        const made = new Option(`${w}×${h}`, `${w}x${h}`, true, true);
+        $('#rnRes').appendChild(made);
+      }
+      $('#rnFps').value = fps;
+    });
+    if ($('#rnRender')) $('#rnRender').addEventListener('click', rnStartRender);
+    if ($('#rnCancel')) $('#rnCancel').addEventListener('click', () => {
+      if (window.RENDERER) RENDERER.state.cancel = true;
+      rnStatus(T('render.cancelling'));
+    });
+    if ($('#rnStarter')) $('#rnStarter').addEventListener('click', () => {
+      if (!window.RENDERER) return;
+      RENDERER.downloadStarter().catch((err) => rnLog(`Gagal: ${err.message}`));
+    });
   }
 
   /* ---------------- start ---------------- */

@@ -342,6 +342,19 @@ disusun per gaya di `dash.js`.
 Video baru dipasang ke `<video>` saat modal dibuka, jadi halaman Lemo tetap
 ringan walau 99 film semuanya tersedia.
 
+## Render MP4 di browser
+
+Halaman `#/render` mengubah zip proyek jadi MP4 tanpa server. Kontrak proyek:
+
+- `index.html` di akar zip, ditambah folder aset di sebelahnya.
+- `window.renderAtTime(t)` menggambar frame detik ke-`t`; semua waktu dari `t`.
+- Satu kanvas ukuran tetap; WebGL wajib `preserveDrawingBuffer`.
+- Audio satu file di akar zip (opsional); durasi video ikut panjang audio.
+
+Jalur render: zip dibaca JSZip, aset relatif diganti blob URL, proyek dipasang di iframe, tiap frame diambil lewat `createImageBitmap(canvas)`, lalu di-encode `VideoEncoder` H.264 dan dimux `mp4-muxer` (AAC kalau ada audio). Tombol **Unduh zip contoh** menghasilkan proyek minimal yang siap render.
+
+Di Racik, centang **Render via web** menambahkan blok PAKET RENDER ke prompt (zip + `renderAtTime`). Kalau dimatikan, blok itu tidak ikut.
+
 ## Halaman
 
 | Halaman | Isi |
@@ -354,6 +367,7 @@ ringan walau 99 film semuanya tersedia.
 | Tempat Clip | satu alur: link YouTube atau file sendiri, cari momen, potong, unduh |
 | Racik | prompt master dari kategori + topik, klip referensi, rapikan pakai AI |
 | Skill | 5 paket (12 family di dalamnya), 72 folder, unduh `.md` per paket |
+| Render MP4 | zip proyek → MP4 di browser: WebCodecs + mp4-muxer, preset 9:16 / 16:9, log, batal, zip contoh |
 | Update | changelog |
 | Karya | karya sendiri: nama, judul, deskripsi, prompt, link, cover. CRUD di localStorage |
 | Bantuan | FAQ + kontak |
