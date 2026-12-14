@@ -90,7 +90,7 @@
         state.duration = state.audioBuffer.duration;
         ctx.close();
       } catch (err) {
-        onLog(`Audio ${audio.rel} gagal didekode: ${err.message}`);
+        if (typeof onLog === 'function') onLog(`Audio ${audio.rel} gagal didekode: ${err.message}`);
       }
     }
     if (onLog) onLog(`Zip dibaca: ${entries.length} file, akar "${root || '/'}"`);
@@ -190,8 +190,12 @@
   }
 
   /* Encode video (dan audio kalau ada) jadi MP4. */
-  async function renderMp4(opts, hooks) {
-    const { start, end, fps, width, height, bitrate, onLog, onProgress } = opts;
+  async function renderMp4(opts, hooks = {}) {
+    const o = opts || {};
+    const pick = (name) => [o[name], hooks && hooks[name]].find((f) => typeof f === 'function');
+    const onLog = pick('onLog') || (() => {});
+    const onProgress = pick('onProgress') || (() => {});
+    const { start, end, fps, width, height, bitrate } = o;
     const total = Math.max(1, Math.round((end - start) * fps));
     if (!('VideoEncoder' in window)) throw new Error('Browser ini tidak punya WebCodecs. Pakai Chrome atau Edge terbaru.');
     if (!window.Mp4Muxer) throw new Error('mp4-muxer belum termuat. Cek koneksi ke CDN.');
